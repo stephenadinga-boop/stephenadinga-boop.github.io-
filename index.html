@@ -1,0 +1,355 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Adinga Stephen Jenom</title>
+<meta name="claude:search" content="Personal portfolio website for a remote data annotator and AI quality contributor. Shows an interactive annotation example, a sample AI response review, work platforms, services, working method and contact details. Light and dark themes. Similar to a freelancer résumé site or one-page personal profile.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single column site. Hero pairs the intro with a live annotation example, since labeling spans is the work itself. */
+:root {
+  --bg: #F4F7F8;
+  --surface: #FFFFFF;
+  --fg: #13222B;
+  --muted: #51636D;
+  --line: #D5DEE2;
+  --accent: #0B6E8A;
+  --accent-fg: #FFFFFF;
+  --mark: #F6C453;
+  --c-person: #2F6FED;
+  --c-org: #B4469A;
+  --c-product: #1E8E5A;
+  --c-loc: #C85F14;
+  --c-date: #7A5AF8;
+  --bad: #C0392B;
+  --f-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1A21; --surface: #15252E; --fg: #E6EEF1; --muted: #9DB0BA; --line: #26404C;
+    --accent: #5CC2DD; --accent-fg: #0E1A21; --mark: #B98A1F;
+    --c-person: #7FA6FF; --c-org: #E58BCB; --c-product: #5FD39B; --c-loc: #F0A06A; --c-date: #B0A0FF;
+    --bad: #FF8A7A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1A21; --surface: #15252E; --fg: #E6EEF1; --muted: #9DB0BA; --line: #26404C;
+  --accent: #5CC2DD; --accent-fg: #0E1A21; --mark: #B98A1F;
+  --c-person: #7FA6FF; --c-org: #E58BCB; --c-product: #5FD39B; --c-loc: #F0A06A; --c-date: #B0A0FF;
+  --bad: #FF8A7A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+/* header */
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; padding-block: 20px; }
+.brand { font-family: var(--f-display); font-weight: 700; font-size: 18px; text-decoration: none; color: var(--fg); }
+nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+nav a:hover { color: var(--fg); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; padding-block: 40px 56px; align-items: start; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 54px); font-weight: 700; margin-block: 14px 18px; }
+.hero h1 span { background: linear-gradient(transparent 62%, var(--mark) 62%, var(--mark) 92%, transparent 92%); }
+.lede { font-size: 18px; color: var(--muted); max-width: 52ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid var(--accent); cursor: pointer; font-family: var(--f-body); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.08); }
+
+/* annotation demo */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; min-width: 0; }
+.card + .card { margin-top: 16px; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.doc { font-size: 18px; line-height: 2.1; }
+.tag { --c: var(--muted); background: color-mix(in srgb, var(--c) 16%, transparent); border-bottom: 2px solid var(--c); padding: 2px 3px; border-radius: 3px 3px 0 0; transition: opacity 0.15s; }
+.tag sup { font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.05em; margin-left: 4px; color: var(--c); font-weight: 500; vertical-align: super; }
+.tag[data-t="PERSON"] { --c: var(--c-person); }
+.tag[data-t="ORG"] { --c: var(--c-org); }
+.tag[data-t="PRODUCT"] { --c: var(--c-product); }
+.tag[data-t="LOCATION"] { --c: var(--c-loc); }
+.tag[data-t="DATE"] { --c: var(--c-date); }
+.doc.focus .tag:not(.on) { opacity: 0.25; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.05em; padding: 6px 10px; min-height: 32px; border-radius: 999px; background: transparent; color: var(--fg); border: 1.5px solid var(--c, var(--line)); cursor: pointer; }
+.chip[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 20%, transparent); }
+.hint { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+/* review card */
+.qa { display: grid; gap: 6px; font-size: 15px; margin-bottom: 14px; }
+.qa b { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; display: block; }
+.scores { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.scores li { display: grid; grid-template-columns: 92px auto 1fr; gap: 12px; align-items: center; font-size: 14px; }
+.dots { display: flex; gap: 4px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; display: block; }
+.dots i.f { background: var(--accent); border-color: var(--accent); }
+.dots.low i.f { background: var(--bad); border-color: var(--bad); }
+.verdict { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; border-block: 1px solid var(--line); }
+.stat { padding: 24px 20px 24px 0; min-width: 0; }
+.stat strong { display: block; font-family: var(--f-display); font-size: 40px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+/* sections */
+section { padding-block: 64px 0; }
+.sec-head { display: grid; gap: 8px; margin-bottom: 28px; max-width: 60ch; }
+.sec-head h2 { font-size: clamp(26px, 3.6vw, 36px); }
+.sec-head p { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.grid .card { display: flex; flex-direction: column; gap: 10px; }
+.grid h3 { font-size: 20px; }
+.grid p { color: var(--muted); font-size: 15px; }
+.platforms { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.platforms span { font-family: var(--f-mono); font-size: 13px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 3px solid var(--accent); padding-top: 14px; min-width: 0; }
+.steps li::before { content: "Step " counter(s); font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+.steps h3 { font-size: 18px; margin-bottom: 6px; }
+.steps p { font-size: 15px; color: var(--muted); }
+
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+.about p + p { margin-top: 14px; }
+.facts { display: grid; gap: 0; margin: 0; }
+.facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.facts div:first-child { border-top: 1px solid var(--line); }
+.facts dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.facts dd { margin: 0; min-width: 0; }
+
+.contact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: clamp(24px, 4vw, 44px); display: grid; gap: 16px; }
+.contact h2 { font-size: clamp(26px, 3.6vw, 36px); }
+.email-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.email { font-family: var(--f-mono); font-size: 16px; user-select: all; overflow-wrap: anywhere; }
+#copied { font-size: 13px; color: var(--muted); min-height: 20px; }
+
+footer { padding-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 820px) {
+  .hero, .about { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero { padding-block: 24px 40px; }
+  section { padding-block: 48px 0; }
+  .scores li { grid-template-columns: 80px auto 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .tag { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top">Adinga Stephen Jenom</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#method">Method</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="mono">Remote &middot; Port Harcourt, Nigeria &middot; UTC+1</p>
+        <h1>Data annotation and AI quality work, <span>checked against the guideline.</span></h1>
+        <p class="lede">I label data and review AI output for training and evaluation projects. I have done this remotely since 2022, and I read the guideline closely before I touch a task.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Work with me</a>
+          <a class="btn ghost" href="#work">See how I work</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" aria-labelledby="demo-title">
+          <div class="card-head">
+            <span class="mono" id="demo-title">Example: entity labeling</span>
+            <span class="mono">Sample text</span>
+          </div>
+          <p class="doc" id="doc">
+            <span class="tag" data-t="PERSON">Chidi<sup>PERSON</sup></span> ordered a
+            <span class="tag" data-t="PRODUCT">laptop<sup>PRODUCT</sup></span> from
+            <span class="tag" data-t="ORG">Jumia<sup>ORG</sup></span> and it reached him in
+            <span class="tag" data-t="LOCATION">Lagos<sup>LOCATION</sup></span> on
+            <span class="tag" data-t="DATE">Friday<sup>DATE</sup></span>.
+          </p>
+          <div class="legend" id="legend" role="group" aria-label="Filter labels">
+            <button class="chip" type="button" data-t="PERSON" style="--c: var(--c-person)" aria-pressed="false">PERSON</button>
+            <button class="chip" type="button" data-t="ORG" style="--c: var(--c-org)" aria-pressed="false">ORG</button>
+            <button class="chip" type="button" data-t="PRODUCT" style="--c: var(--c-product)" aria-pressed="false">PRODUCT</button>
+            <button class="chip" type="button" data-t="LOCATION" style="--c: var(--c-loc)" aria-pressed="false">LOCATION</button>
+            <button class="chip" type="button" data-t="DATE" style="--c: var(--c-date)" aria-pressed="false">DATE</button>
+          </div>
+          <p class="hint">Select a label to see only those spans.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="Key figures">
+      <div class="stat"><strong>300+</strong><span>tasks completed per week</span></div>
+      <div class="stat"><strong>93%</strong><span>quality score</span></div>
+      <div class="stat"><strong>2022</strong><span>working remotely on AI data projects</span></div>
+      <div class="stat"><strong>4</strong><span>platforms worked on</span></div>
+    </div>
+
+    <section id="work">
+      <div class="sec-head">
+        <p class="mono">Work</p>
+        <h2>What a reviewed task looks like</h2>
+        <p>Evaluation work comes down to one question: does the output follow the guideline? Here is a sample review, written the way I would submit it.</p>
+      </div>
+      <div class="card" aria-labelledby="rev-title">
+        <div class="card-head">
+          <span class="mono" id="rev-title">Example: AI response review</span>
+          <span class="mono">Sample task</span>
+        </div>
+        <div class="qa">
+          <div><b>Prompt</b>Which city is the capital of Nigeria?</div>
+          <div><b>Response</b>Lagos is the capital of Nigeria.</div>
+        </div>
+        <ul class="scores">
+          <li><span>Accuracy</span><span class="dots low" aria-label="1 out of 5"><i class="f"></i><i></i><i></i><i></i><i></i></span><span>Factually wrong</span></li>
+          <li><span>Relevance</span><span class="dots" aria-label="5 out of 5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><span>Answers the question asked</span></li>
+          <li><span>Clarity</span><span class="dots" aria-label="4 out of 5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span>Short and easy to read</span></li>
+        </ul>
+        <p class="verdict">Abuja has been Nigeria's capital since 1991. Lagos is the largest city. The response is clear and on topic, but the central fact is wrong, so it fails on accuracy.</p>
+      </div>
+      <div class="platforms" aria-label="Platforms">
+        <span>TELUS AI</span><span>OneForma</span><span>Clickworker</span><span>Toloka</span>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="sec-head">
+        <p class="mono">Services</p>
+        <h2>What I can take on</h2>
+        <p>Project work for AI teams and vendors, plus automation for small online stores.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Data annotation</h3>
+          <p>Labeling text and other data to a written specification, with consistent decisions across large batches.</p>
+        </div>
+        <div class="card">
+          <h3>AI output evaluation</h3>
+          <p>Rating and comparing model responses for accuracy, relevance and tone, with a short reason for each score.</p>
+        </div>
+        <div class="card">
+          <h3>Quality review</h3>
+          <p>Checking finished work against guidelines and flagging labels that break the rules or conflict with each other.</p>
+        </div>
+        <div class="card">
+          <h3>Workflow automation</h3>
+          <p>Zapier automations that connect the tools a small online store already uses, so repeat tasks stop eating time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="sec-head">
+        <p class="mono">Method</p>
+        <h2>How I keep quality up</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Read the guideline</h3><p>I read the full instructions and examples first, and re-read them when a case feels unclear.</p></li>
+        <li><h3>Do the task</h3><p>I label or rate each item on its own merits and keep my decisions consistent from one item to the next.</p></li>
+        <li><h3>Check my own work</h3><p>Before I submit, I compare the result to the guideline and fix anything that does not match.</p></li>
+        <li><h3>Learn from feedback</h3><p>I read reviewer feedback and score changes, and adjust how I handle that type of case.</p></li>
+      </ol>
+    </section>
+
+    <section id="about">
+      <div class="sec-head">
+        <p class="mono">About</p>
+        <h2>Background</h2>
+      </div>
+      <div class="about">
+        <div>
+          <p>I am a mechanical engineering graduate based in Port Harcourt. Since 2022 I have worked remotely as an AI data annotator and quality contributor across several platforms.</p>
+          <p>Engineering training taught me to work to a specification and to check results against it. I bring the same habit to annotation and evaluation work.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>AI data annotator and quality contributor</dd></div>
+          <div><dt>Since</dt><dd>2022, remote</dd></div>
+          <div><dt>Education</dt><dd>B.Eng. Mechanical Engineering, Federal University of Petroleum Resources Effurun (2023)</dd></div>
+          <div><dt>Location</dt><dd>Port Harcourt, Nigeria (UTC+1)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <p class="mono">Contact</p>
+        <h2>Have a project or a role in mind?</h2>
+        <p class="lede">Send a short note about the work, the guideline format and the timeline. I will reply by email.</p>
+        <div class="email-row">
+          <span class="email" id="email">stephenadinga@gmail.com</span>
+          <button class="btn ghost" type="button" id="copy">Copy address</button>
+          <a class="btn primary" href="mailto:stephenadinga@gmail.com">Email me</a>
+        </div>
+        <p id="copied" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Adinga Stephen Jenom</span>
+    <span>Port Harcourt, Nigeria</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var doc = document.getElementById('doc');
+  var chips = document.querySelectorAll('#legend .chip');
+  var tags = doc.querySelectorAll('.tag');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var on = chip.getAttribute('aria-pressed') === 'true';
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      tags.forEach(function (t) { t.classList.remove('on'); });
+      if (on) { doc.classList.remove('focus'); return; }
+      chip.setAttribute('aria-pressed', 'true');
+      doc.classList.add('focus');
+      tags.forEach(function (t) { if (t.getAttribute('data-t') === chip.getAttribute('data-t')) t.classList.add('on'); });
+    });
+  });
+
+  var btn = document.getElementById('copy');
+  var note = document.getElementById('copied');
+  var email = document.getElementById('email');
+  btn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(email);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      note.textContent = 'Address selected. Copy it with your keyboard.';
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { note.textContent = 'Address copied.'; }, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body></html>
